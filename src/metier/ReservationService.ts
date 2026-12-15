@@ -1,4 +1,5 @@
 import { Reservation, ReservationRepository } from './ReservationRepository';
+import { Notificateur } from './Notificateur';
 
 type Demande = {
     salleId: string; membreId: string; debut: Date; fin: Date;
@@ -10,8 +11,13 @@ type Resultat =
         "quota_atteint" | "creneau_indisponible"
     };
 
+
+
 export class ReservationService {
-    constructor(private readonly repo: ReservationRepository) {}
+    constructor(
+        private readonly repo: ReservationRepository,
+        private readonly notificateur: Notificateur
+    ) {}
 
     async reserver(d: Demande): Promise<Resultat> {
         if (!d.salleId || !d.membreId || d.fin <= d.debut)
@@ -27,7 +33,7 @@ export class ReservationService {
         if (jour === 0 || jour === 6 || minutes < 480 || minutes >= 1200 || 
             d.debut.getMinutes() % 30 !== 0 || d.fin.getMinutes() % 30 !== 0)
 
-        return { ok: false, raison: "creneau_invalide"};
+       return { ok: false, raison: "creneau_invalide"};
 
         const aVenir = await this.repo.reservationsAVenirDuMembre(d.membreId);
         if (aVenir.length >= 3) return { ok: false, raison: "quota_atteint"};

@@ -37,3 +37,52 @@ Travail demande:
 
 
 */
+
+
+
+controller (recoit la requete HTTP) ---> Servie Layer (Applique les regles metier) ---> Respository(gere l'acces aux donnees) --> Database (Mysql, postgresql...)
+
+Prenons exemple une inscription d'etudiant (DB: postgresql)
+
+1. le controller recoit les informations du formulaire
+2. le service verifie que l'email est valide et que l'etudiant n'existe pas deja 
+3. le service appelle le repository
+4. le repository enregistre l'etudiant dans postgresql
+5.le resultat remote au controller qui renvoie une reponse HTTP
+
+
+# Probleme
+
+Avant : le service est marie avec ses partenaires
+
+class Servie {
+    private repo = new RepoPostgres();   // il choisit lui-meme sa base
+    private mail = new ClientSMTP();  // et son serveur de mails
+}
+
+- Pour tester, il faut une vraie base postgresql qui tourne
+- Chaque test enverrait un vrai e-mail
+- changer de base oblige a modifier le service (et risquer ses regles)
+
+
+===============================================================================================
+
+
+Enonce:
+
+le ReservationService cree lui-meme son repository et son service de notification. il est donc difficile
+a tester: chaque test necessite une vraie base et un vrai systeme d'email
+
+class ReservationService {
+    private repo = new sqlReservationRepository();
+    private notif = new MailZenClient();
+
+    aync reserver(demande: any) {
+        // regles metier ....
+    }
+}
+
+1. modifier le service pour qu'il recoive ses dependances par le constructeur 
+2. creer un faux repository et un faux notificateur
+3. Tester le refus d'un creneau qui chevauche une reservation existante.
+4. Rassembler les instanciations dans composition.ts
