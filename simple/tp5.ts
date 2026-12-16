@@ -1,0 +1,19 @@
+// sans fabrique
+
+// const r = new Reservation();
+
+// r.heure = 23;   // personne ne l'interdit
+// r.salle = "";   // un objet invalide circule partout
+
+
+// avec fabrique 
+
+export class Reservation {
+    private constructor(readonly salle: string, readonly heure: number) {} // interdit de faire "new" dehors
+
+    static creer(salle: string, heure: number): Reservation {
+        if (!salle.trim()) throw new Error("salle vide");
+        if (!Number.isInteger(heure) || heure < 8 || heure > 19) throw new Error("heure entre 8 et 19");
+        return new Reservation(salle, heure);   // la seule porte d'entree
+    }
+}
