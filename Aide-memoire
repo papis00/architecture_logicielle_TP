@@ -1,0 +1,22 @@
+Une fonction qui lit la requete, decide, ecrit en base, envoie un mail: Trop de responsabilites ( je pense a trois couches)
+new d'une base ou d'un mailer dans un service : Le service choisit ses partenaires (je pense a Injection de dependances)
+Une cascade de if sur un type, un site, une categorie: Un comportement varie (je pense a Strategy)
+Le nom d'un produit commercial dans le metier : Une dependandce externe a franchi la frontiere (je pense a Adapter)
+Un objet cree puis rempli champ par champ: L'objet peut exister invalide (je pense a Factory)
+Le meme controle de securite dans chaque route: Preoccupation transverse mal placee (je pense a Middleware)
+Je verifie, puis j'ecris: Deux requetes peuvent passer ensemble (je pense a Contrainte d'unicite, transaction)
+On charge toute la table pour filtrer: Gaspillage qui grossit avec les donnees ( je pense a Requete filtree (eco-conception))
+
+
+- Couche: Un groupe de code avec un seul role(presentation, metier, persistance)
+- Metier: Les regles de gestion de l'application, ce qui a de la valeur
+- Repository: L'objet qui sait lire et ecrire les donnees avec des verbes metier
+- Port/ contrat/ interface: La description de ce qu'on attend, sans dire comment c'est fait 
+- Inversion de dependance: Le metier definit le contrat, c'est l'exterieur qui s'y conforme
+- Injection de dependances: Passer les partenaires a un composant au lieu de les lui laisser creer
+- Racine de composition: Le seule fichier qui cree les objets et les relie
+- Double/ faux/ espion: Un Objet simplifie utilise a la place du vrai pendant un test
+- Middleware: un Maillon d'une chaine de controles qui laisse passer ou coupe
+- Invariant: Une propriete toujours vraie (par exple: une reservation est toujours valide)
+- Refactoring: Reorganiser le code sans changer ce qu'il fait
+- Integrite: les donnees restent coherentes( pas de doublon, pas de ligne orpheline)

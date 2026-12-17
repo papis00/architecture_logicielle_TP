@@ -35,5 +35,46 @@ Travail demande:
 - Faire passer les reservations du memebre et de l'accueil par le meme service. 
 
 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Algorithmique: chevauchement, concurrence, sobriete
+
+- Le chevauchement d'intervalles
+
+Anologie: Deux reunions dans un agenda: 10h-11h et 10h30-11h30 se marchent dessus. 10h-11h et 11h-12h 
+s'enchainent: pas de confit 
+
+
+// une seule condition suffit: chacun commence avant la fin de l'autre, avec des inegalites strictes
+seChavauchent(a, b) = a.debut < b.fin && b.debut < a.fin
+
+cas identiques:                           10-11 et 10-11              conflit ✅
+cas chevauchement partiel                 10-11 et 10h30-11h30        conflit ✅
+cas Inclus                                10-12 et 10h30-11           conflit ✅
+cas contigus                              10-11 et 11-12              conflit ❌
+cas Disjoints                             8-9 et 14-15                conflit ❌
+
+- La concurrence: verifier puis ecrire n'est pas atomique
+
+Anologie: Deux personnes demandent la derniere place de cinema au meme instant. Toutes deux voient
+<< une place libre >>, toutes deux paient. Le guichet a verifie correctement, mais entre la verification
+et l'achat, l'autre est passee
+
+1. la requete A verifie: creneau libre.
+2. la requete B verifie: creneau libre
+3. A ecrit la reservation
+4. B ecrit la reservation: deux reservations sur le meme creneau
+
+la regle etait pourtant bien ecrite. Trois remedes: une contrainte d'unicite en base(le plus simple), une transaction avec un niveau
+d'isolation suffisant ou un verrou.
+
+
+
+
+
+
+
 
 */
+
+
